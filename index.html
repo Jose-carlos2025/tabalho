@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atividade Física no Quotidiano — Benefícios e Integração</title>
+  <meta name="author" content="Jmax & Colega" />
+  <style>
+    :root{
+      --bg:#071021; --card:#071726; --glass:rgba(255,255,255,0.03); --accent:#2dd4bf; --muted:#9fb2c6;
+      --radius:12px; --maxw:1200px; --ff: Inter, 'Segoe UI', Roboto, system-ui;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--ff);background:linear-gradient(180deg,#04101a 0%,#081726 100%);color:#e9f6f7}
+    a{color:var(--accent)}
+    .wrap{max-width:var(--maxw);margin:20px auto;padding:20px}
+
+    header{display:flex;gap:18px;align-items:center}
+    .cover{flex:1;padding:22px;border-radius:14px;background:linear-gradient(135deg, rgba(45,212,191,0.06), rgba(255,255,255,0.02));box-shadow:0 10px 30px rgba(2,8,15,0.6)}
+    .cover h1{margin:0;font-size:clamp(20px,3vw,36px)}
+    .cover p{color:var(--muted);margin:8px 0}
+    .meta{font-size:13px;color:var(--muted)}
+    .cover .roles{margin-top:12px;display:flex;gap:8px}
+
+    .thumb{width:320px;border-radius:12px;overflow:hidden;flex-shrink:0}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    main{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(2,8,15,0.5)}
+    h2{margin:4px 0 10px}
+    p.lead{color:var(--muted)}
+
+    /* Animated info cards */
+    .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .info {
+      padding:14px;
+      border-radius:10px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);
+      transition:transform .28s ease,box-shadow .28s ease;
+      cursor:default;
+      perspective: 600px;
+      will-change: transform;
+    }
+    .info:hover {
+      transform: translateY(-6px) scale(1.04) rotateY(var(--tilt,0deg)) rotateX(var(--tiltx,0deg));
+      box-shadow: 0 16px 40px rgba(45,212,191,0.18), 0 2px 8px rgba(2,8,15,0.18);
+    }
+    .info:active {
+      transform: scale(0.98) rotateY(0deg) rotateX(0deg);
+    }
+    .info h3{margin:0 0 6px}
+    .info p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .2s}
+    .gallery img:hover{transform:scale(1.03)}
+    .lightbox{position:fixed;inset:0;background:rgba(3,6,10,0.85);display:none;align-items:center;justify-content:center;padding:20px}
+    .lightbox img{max-width:90%;max-height:90%;border-radius:10px}
+
+    /* Chart */
+    .chartWrap{display:flex;gap:12px;align-items:center}
+    canvas{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:8px}
+
+    /* Quiz */
+    .quiz .q{padding:12px;margin-bottom:10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .quiz button{margin-top:8px}
+    #quizScore{font-weight:600;margin-top:8px}
+
+    /* Planner editable */
+    .planner{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .day{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);min-height:60px}
+    .day[contenteditable]{outline:none}
+
+    /* Controls */
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#6be3b9);color:#042022;border:none}
+
+    /* Footer */
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url('https://i.gifer.com/Cwgf.gif') center center/cover no-repeat;
+      opacity: 0.18;
+      pointer-events: none;
+      animation: magicFade 8s infinite alternate;
+    }
+    @keyframes magicFade {
+      0% { opacity: 0.18; }
+      100% { opacity: 0.28; }
+    }
+
+    @media (max-width:900px){main{grid-template-columns:1fr}.grid-cards{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="cover">
+        <h1>Atividade Física no Quotidiano</h1>
+        <p class="lead">Como incluir movimento na vida diária e quais os benefícios físicos, mentais e sociais.</p>
+        <div class="meta">Escola Profissional do Fundão • Disciplina: Educação Física • Autores: José Gomes e Danilson Soares</div>
+        <div class="roles">
+          <div style="font-size:13px;color:var(--muted)">Papel 1: Conteúdo • Papel 2: Exemplos práticos e interação</div>
+        </div>
+      </div>
+
+      <div class="thumb card">
+        <img src="https://source.unsplash.com/collection/483251/800x800" alt="Atividade Física" loading="lazy">
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. O que é atividade física no quotidiano?</h2>
+        <p class="lead">Atividade física no quotidiano inclui todas as ações que aumentam o gasto energético ao longo do dia: deslocações ativas (andar, bicicleta), tarefas domésticas (jardinagem, limpar), pausas ativas no trabalho, brincar com crianças e subir escadas. Não precisa de ser um treino formal para trazer benefícios reais.</p>
+
+        <!-- Imagens explicativas sobre atividade física no quotidiano -->
+        <h2 style="margin-top:18px">Imagens explicativas</h2>
+        <div class="gallery" style="margin-bottom:18px">
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Pessoa a caminhar ao ar livre" style="width:100%;height:160px;object-fit:cover;border-radius:8px">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Caminhar ao ar livre: simples, acessível e eficaz para a saúde física e mental.</div>
+          </div>
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Subir escadas" style="width:100%;height:160px;object-fit:cover;border-radius:8px">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Subir escadas: uma forma prática de integrar exercício no dia a dia.</div>
+          </div>
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Jardinagem como atividade física" style="width:100%;height:160px;object-fit:cover;border-radius:8px">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Jardinagem: tarefa doméstica que contribui para o bem-estar físico.</div>
+          </div>
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80" alt="Exercício em família" style="width:100%;height:160px;object-fit:cover;border-radius:8px">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Exercício em família: promove saúde e integração social.</div>
+          </div>
+        </div>
+
+        <div class="grid-cards" aria-hidden="false">
+          <div class="info">
+            <h3>Tipos</h3>
+            <p>Atividade aeróbica, força funcional, mobilidade e equilíbrio — todas podem ser integradas em tarefas diárias.</p>
+          </div>
+          <div class="info">
+            <h3>Intensidade</h3>
+            <p>Atividade leve (caminhar), moderada (subir escadas) e vigorosa (corrida curta, subida íngreme).</p>
+          </div>
+          <div class="info">
+            <h3>Duração</h3>
+            <p>Pequenas doses acumuladas — por exemplo 3x10–15 minutos — têm impacto positivo ao longo do tempo.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px">2. Benefícios — Ciência aplicada ao quotidiano</h2>
+        <p class="lead">Resumo dos benefícios divididos por categorias para uma explicação clara durante a apresentação.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px;align-items:start">
+          <div>
+            <ul>
+              <li><strong>Físicos:</strong> melhora da capacidade cardiovascular, força muscular, densidade óssea, e metabolismo.</li>
+              <li><strong>MentaIs:</strong> redução de ansiedade e depressão, aumento de concentração e produtividade.</li>
+              <li><strong>Sociais:</strong> mais interação, apoio social e senso de comunidade quando partilhado.</li>
+              <li><strong>Académicos/produtivos:</strong> melhor atenção e retenção de informação após pausas ativas.</li>
+            </ul>
+
+            <p style="color:var(--muted)">Durante a apresentação mostrem um exemplo real — por exemplo: trocar parte do percurso de autocarro por caminhada, ou realizar pausas ativas de 5 minutos a cada 50 minutos de estudo.</p>
+
+            <h3 style="margin-top:12px">Gráfico rápido: Impacto por Domínio</h3>
+            <div class="chartWrap">
+              <canvas id="benefitsChart" width="520" height="160" aria-label="Gráfico de benefícios"></canvas>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h3>Imagem ilustrativa</h3>
+            <img src="https://source.unsplash.com/featured/?walking,exercise" alt="Imagem caminhada" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-top:8px">
+            <p style="font-size:13px;color:var(--muted);margin-top:8px">Use esta imagem para chamar a atenção — podem citar exemplos do dia a dia enquanto mostram a foto.</p>
+          </aside>
+        </div>
+
+        <h2 style="margin-top:16px">3. Como integrar atividade física no quotidiano — dicas práticas</h2>
+        <ol>
+          <li><strong>Deslocações ativas:</strong> caminhar ou pedalar para ir ao mercado ou à escola quando possível.</li>
+          <li><strong>Pausas ativas no estudo/trabalho:</strong> 5–10 minutos de alongamentos ou caminhada curta a cada 50–60 minutos.</li>
+          <li><strong>Subir escadas:</strong> optar por escadas em vez de elevador quando razoável.</li>
+          <li><strong>Tarefas domésticas como oportunidades:</strong> jardinagem e limpeza como atividade física funcional.</li>
+          <li><strong>Incluir família/amigos:</strong> programar caminhadas em grupo ou jogos ativos ao fim-de-semana.</li>
+        </ol>
+
+        <h2 style="margin-top:16px">4. Ferramentas interativas (para a apresentação)</h2>
+        <p class="lead">Estas funcionalidades ajudam a envolver a audiência e tornarem a apresentação memorável.</p>
+
+        <div class="controls">
+          <button class="btn primary" id="startDemo">Mostrar Demo — Pausa Ativa 2 min</button>
+          <button class="btn" id="toggleGallery">Abrir Galeria de Imagens</button>
+          <button class="btn" id="savePlanner">Guardar Plano</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:14px 0">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <h3>Mini-quiz (interativo)</h3>
+            <div class="quiz" id="quiz">
+              <div class="q" data-correct="1">
+                <strong>1)</strong> Quantos minutos de atividade moderada por semana recomenda a OMS (adultos)?
+                <div><label><input type="radio" name="q1" value="0"> 75 min</label></div>
+                <div><label><input type="radio" name="q1" value="1"> 150 min</label></div>
+                <div><label><input type="radio" name="q1" value="2"> 300 min</label></div>
+              </div>
+
+              <div class="q" data-correct="2">
+                <strong>2)</strong> Subir escadas é normalmente considerado:
+                <div><label><input type="radio" name="q2" value="0"> Inativo</label></div>
+                <div><label><input type="radio" name="q2" value="1"> Leve</label></div>
+                <div><label><input type="radio" name="q2" value="2"> Moderado</label></div>
+              </div>
+
+              <div class="q" data-correct="0">
+                <strong>3)</strong> Pausas ativas de 5 minutos a cada hora podem ajudar a:
+                <div><label><input type="radio" name="q3" value="0"> Aumentar a atenção</label></div>
+                <div><label><input type="radio" name="q3" value="1"> Diminuir a força</label></div>
+                <div><label><input type="radio" name="q3" value="2"> Reduzir a flexibilidade</label></div>
+              </div>
+
+              <div class="q" data-correct="1">
+                <strong>4)</strong> Uma caminhada de 30 minutos com MET ≈3.5 para uma pessoa de 70kg queima aproximadamente:
+                <div><label><input type="radio" name="q4" value="0"> 100 kcal</label></div>
+                <div><label><input type="radio" name="q4" value="1"> 200 kcal</label></div>
+                <div><label><input type="radio" name="q4" value="2"> 400 kcal</label></div>
+              </div>
+
+              <div class="q" data-correct="0">
+                <strong>5)</strong> Integração social de atividade física pode melhorar:
+                <div><label><input type="radio" name="q5" value="0"> Bem-estar</label></div>
+                <div><label><input type="radio" name="q5" value="1"> Isolamento</label></div>
+                <div><label><input type="radio" name="q5" value="2"> Desmotivação</label></div>
+              </div>
+
+              <button class="btn primary" id="submitQuiz">Enviar respostas</button>
+              <div id="quizScore" aria-live="polite" style="color:var(--muted)"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Planner Semanal (edita e guarda)</h3>
+            <p style="color:var(--muted);font-size:13px">Clica nos dias para editar e depois Guarda o plano para armazenamento local.</p>
+            <div class="planner" id="planner">
+              <div class="day" contenteditable="true" data-day="Segunda">Segunda: Caminhada 30 min</div>
+              <div class="day" contenteditable="true" data-day="Terça">Terça: Treino de força 20 min</div>
+              <div class="day" contenteditable="true" data-day="Quarta">Quarta: Bicicleta 30 min</div>
+              <div class="day" contenteditable="true" data-day="Quinta">Quinta: Yoga 20 min</div>
+              <div class="day" contenteditable="true" data-day="Sexta">Sexta: Caminhada rápida 30 min</div>
+              <div class="day" contenteditable="true" data-day="Sábado">Sábado: Atividade livre</div>
+              <div class="day" contenteditable="true" data-day="Domingo">Domingo: Descanso ativo</div>
+            </div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Estado do plano: <span id="plannerState">Não guardado</span></div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:16px">5. Recursos para aprofundar (links sugeridos)</h2>
+        <ul style="color:var(--muted)">
+          <li>OMS — recomendações de atividade física para adultos e crianças.</li>
+          <li>Guias nacionais de atividade física e promoção da saúde (usar em citações do trabalho).</li>
+        </ul>
+
+      </section>
+
+      <aside class="card">
+        <h3>Índice rápido</h3>
+        <ol style="color:var(--muted)">
+          <li>O que é atividade física</li>
+          <li>Benefícios</li>
+          <li>Como integrar</li>
+          <li>Ferramentas interativas</li>
+          <li>Planner e quiz</li>
+        </ol>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+        <h4>Galeria</h4>
+        <div class="gallery" id="gallery">
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80" alt="Atividade física: caminhada diária" loading="lazy">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Benefícios: saúde cardiovascular</div>
+          </div>
+          <div style="text-align:center">
+            <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=400&q=80" alt="Benefícios: saúde cardiovascular" loading="lazy">
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">planner e quiz: planeamento semanal</div>
+          </div>
+          <div style="text-align:center">
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="downloadPDF">Gerar PDF (Resumo)</button>
+          <div style="height:8px"></div>
+          <div style="color:var(--muted);font-size:13px">Modo apresentação sugerido: Apresentador 1 explica, Apresentador 2 mostra imagens e conduz o quiz.</div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true"><img alt="imagem ampliada"></div>
+
+    <footer>
+      <div>Precisas que eu gere também o ficheiro PowerPoint ou exporte para PDF com layout para entregar? Posso fazer já.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Chart: simple animated horizontal bars for benefit impact
+    const canvas = document.getElementById('benefitsChart');
+    const ctx = canvas.getContext('2d');
+    const labels = ['Físico','Mental','Social','Produtividade'];
+    const values = [85,78,65,60]; // scores 0-100
+    function drawChart(progress=1){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const w = canvas.width; const h = canvas.height; const barH = 28; const gap=18; let y=12;
+      ctx.font = '14px Inter, Arial'; ctx.fillStyle = '#dffbfa';
+      for(let i=0;i<labels.length;i++){
+        const maxBar = w - 140; const val = values[i]*progress/100; const bw = Math.round(maxBar*val);
+        // label
+        ctx.fillStyle = '#dffbfa'; ctx.fillText(labels[i],10,y+18);
+        // background bar
+        ctx.fillStyle = 'rgba(255,255,255,0.04)'; roundRect(ctx,120,y, maxBar, barH, 8); ctx.fill();
+        // value bar
+        ctx.fillStyle = '#2dd4bf'; roundRect(ctx,120,y, bw, barH, 8); ctx.fill();
+        // value text
+        ctx.fillStyle = '#bdeee8'; ctx.fillText(values[i] + '%', 120 + Math.min(bw, maxBar)-40, y+18);
+        y += barH + gap;
+      }
+    }
+    function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+    let prog=0; const anim = setInterval(()=>{ prog += 0.04; drawChart(Math.min(prog,1)); if(prog>=1) clearInterval(anim); },30);
+
+    // Gallery lightbox
+    const gallery = document.getElementById('gallery'); const lightbox = document.getElementById('lightbox');
+    gallery.addEventListener('click', e=>{ if(e.target.tagName==='IMG'){ lightbox.querySelector('img').src = e.target.src; lightbox.style.display='flex'; lightbox.setAttribute('aria-hidden','false'); }});
+    lightbox.addEventListener('click', ()=>{ lightbox.style.display='none'; lightbox.setAttribute('aria-hidden','true'); });
+    document.getElementById('toggleGallery').addEventListener('click', ()=>{ gallery.scrollIntoView({behavior:'smooth'}); });
+
+    // Demo: short guided 2-minute pause active (simple timer + audio beep)
+    document.getElementById('startDemo').addEventListener('click', ()=>{
+      const t=2*60; let s=t; const orig = document.createElement('div'); orig.style.position='fixed'; orig.style.inset='12px'; orig.style.zIndex=9999; orig.style.pointerEvents='none';
+      orig.innerHTML = `<div style="pointer-events:auto;position:fixed;right:18px;bottom:18px;background:rgba(2,10,12,0.9);padding:12px;border-radius:10px;color:#dffbfa">Pausa ativa — tempo restante: <span id=demoTimer></span> <button id=stopDemo class=btn style='margin-left:8px'>Parar</button></div>`;
+      document.body.appendChild(orig);
+      const timerEl = document.getElementById('demoTimer'); timerEl.textContent = formatTime(s);
+      const interval = setInterval(()=>{ s--; timerEl.textContent = formatTime(s); if(s<=0){ clearInterval(interval); alert('Pausa ativa terminada — regressa à apresentação!'); document.body.removeChild(orig);} },1000);
+      document.getElementById('stopDemo').addEventListener('click', ()=>{ clearInterval(interval); document.body.removeChild(orig); });
+      function formatTime(sec){ const m=Math.floor(sec/60); const ss=sec%60; return `${m}:${ss.toString().padStart(2,'0')}` }
+    });
+
+    // Quiz handling with localStorage save
+    document.getElementById('submitQuiz').addEventListener('click', ()=>{
+      const qs = document.querySelectorAll('.quiz .q'); let score=0; qs.forEach((q,i)=>{ const correct = parseInt(q.dataset.correct,10); const checked = q.querySelector('input[type=radio]:checked'); if(checked && parseInt(checked.value,10)===correct) score++; });
+      const out = document.getElementById('quizScore'); out.textContent = `Pontuação: ${score} / ${qs.length}`;
+      // breakdown save
+      const record = {date: new Date().toISOString(), score, total: qs.length};
+      const hist = JSON.parse(localStorage.getItem('quizHistory')||'[]'); hist.push(record); localStorage.setItem('quizHistory', JSON.stringify(hist));
+    });
+
+    // Planner save/load
+    const plannerEl = document.getElementById('planner'); const plannerState = document.getElementById('plannerState');
+    document.getElementById('savePlanner').addEventListener('click', ()=>{
+      const days = Array.from(plannerEl.children).map(d=>({day:d.dataset.day,text:d.textContent.trim()})); localStorage.setItem('weeklyPlanner', JSON.stringify(days)); plannerState.textContent = 'Guardado localmente';
+    });
+    // load
+    (function loadPlanner(){ const saved = localStorage.getItem('weeklyPlanner'); if(saved){ const days = JSON.parse(saved); Array.from(plannerEl.children).forEach(d=>{ const found = days.find(x=>x.day===d.dataset.day); if(found) d.textContent = found.text; }); plannerState.textContent = 'Carregado (Guardado anteriormente)'; } })();
+
+    // Download PDF - simple print summary (opens print dialog, user can escolher 'Save as PDF')
+    document.getElementById('downloadPDF').addEventListener('click', ()=>{ window.print(); });
+
+    // Accessibility: keyboard shortcuts for key actions
+    document.addEventListener('keydown', (e)=>{ if(e.key==='q') document.getElementById('submitQuiz').click(); if(e.key==='g') document.getElementById('toggleGallery').click(); });
+
+    // Small UX: lazy load gallery images by swapping src on intersection
+    const imgs = gallery.querySelectorAll('img'); const io = new IntersectionObserver(entries=>{ entries.forEach(ent=>{ if(ent.isIntersecting){ const i = ent.target; i.src = i.datasetSrc || i.src; io.unobserve(i); } }); }, {threshold:0.2}); imgs.forEach(img=> io.observe(img));
+
+    // Improve image srcs to use dataset for lazy (already set) - fallback done acima
+
+    // Efeito 3D nos cards .info
+    document.querySelectorAll('.info').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const xc = rect.width/2, yc = rect.height/2;
+        const dx = (x-xc)/xc, dy = (y-yc)/yc;
+        card.style.setProperty('--tilt', `${dx*8}deg`);
+        card.style.setProperty('--tiltx', `${-dy*8}deg`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--tilt', `0deg`);
+        card.style.setProperty('--tiltx', `0deg`);
+      });
+    });
+  </script>
+</body>
+</html>
